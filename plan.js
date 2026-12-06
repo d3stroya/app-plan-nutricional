@@ -1,6 +1,6 @@
 // ===== PLAN DEL MES: es lo único que hay que cambiar cada mes =====
 // Cada comida = lista de PUNTOS (obligatorios); cada punto = lista de OPCIONES (elige 1).
-const FR=["120 g piña","1 kiwi","60 g arándanos o frambuesas","150 g fresas","2 albaricoques","240 g sandía","120 g melón","1 manzana sin piel","1 pera"],
+const FR=["120 g piña","1 kiwi","60 g arándanos o frambuesas","150 g fresas","2 albaricoques","240 g sandía","120 g melón","1 manzana sin piel","1 pera", "1 caqui"],
 FRP=[...FR,"1 plátano grande"],
 LACT=["2 yogures naturales","300 ml queso fresco batido 0%","300 ml Skyr","1 yogur griego","1 yogur de soja"],
 CER=g=>[g+" g avena o harina de avena",g+" g cereales (Corn Flakes, Rice Krispies o Avena Crunchy)"],
