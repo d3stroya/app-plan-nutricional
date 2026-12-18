@@ -2,7 +2,8 @@
 // Cada comida = lista de PUNTOS; cada punto = lista de OPCIONES (elige 1).
 // X([...]) = punto opcional de "extra calórico" (se pueden marcar varios).
 const X=a=>Object.assign(a,{opt:1}),
-FR=["120 g piña","1 kiwi","60 g arándanos o frambuesas","150 g fresas","2 albaricoques","240 g sandía","120 g melón","1 manzana sin piel","1 pera","1 plátano grande"],
+FR=["120 g piña","1 kiwi","60 g arándanos o frambuesas","150 g fresas","2 albaricoques","240 g sandía","120 g melón","1 manzana sin piel","1 pera","1 caqui"],
+FRP=[...FR,"1 plátano grande"],
 CER=g=>[g+" g avena o harina de avena",g+" g cereales (Corn Flakes, Rice Krispies o Avena Crunchy)"],
 NUT=g=>g+" g almendras, avellanas o anacardos crudos",
 LACT=["2 yogures naturales","300 ml queso fresco batido 0%","300 ml Skyr","1 yogur griego","1 yogur de soja"],
