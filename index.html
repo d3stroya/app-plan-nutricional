@@ -72,10 +72,10 @@ function plan(){
  h+='<div class="strip">'+DL.map((l,i)=>{const x=add(m,i);return `<button class="${iso(x)==k?'on':''}" data-day="${iso(x)}">${l}<b>${x.getDate()}</b></button>`}).join('')+'</div>';
  h+=`<p class="mu">Comidas libres esta semana: ${libres(cur)}/3</p>`;
  dia.forEach((pts,i)=>{
-  const lib=c[i+'.L'],n=pts.filter((_,p)=>c[i+'.'+p]!=null).length,full=lib||n==pts.length,open=op[i]!==false;
-  h+=`<div class="card"><div class="mh ${full?'full':''}" data-t="${i}"><span>${PLAN.comidas[i]}</span><span>${lib?'Libre':n+'/'+pts.length}${full?' ✓':''}</span></div>`;
+  const lib=c[i+'.L'],rq=pts.filter(o=>!o.opt),n=pts.filter((o,p)=>!o.opt&&c[i+'.'+p]!=null).length,full=lib||n==rq.length,open=op[i]!==false;
+  h+=`<div class="card"><div class="mh ${full?'full':''}" data-t="${i}"><span>${PLAN.comidas[i]}</span><span>${lib?'Libre':n+'/'+rq.length}${full?' ✓':''}</span></div>`;
   if(open){
-   h+=`<div class="bd"><div class="${lib?'dim':''}">`+pts.map((o,p)=>`<div class="pt">${o.length>1?`Punto ${p+1} · elige 1 de ${o.length}`:`Punto ${p+1}`}</div>`+o.map((t,j)=>`<button class="op ${c[i+'.'+p]===j?'on':''}" data-m="${i}" data-p="${p}" data-o="${j}">${t}</button>`).join('')).join('')+`</div><button class="lib ${lib?'on':''}" data-l="${i}">${lib?'Comida libre ✓':'Marcar como comida libre'}</button></div>`;
+   h+=`<div class="bd"><div class="${lib?'dim':''}">`+pts.map((o,p)=>`<div class="pt">${o.opt?'Extra calórico · opcional, puedes marcar varios':o.length>1?`Punto ${p+1} · elige 1 de ${o.length}`:`Punto ${p+1}`}</div>`+o.map((t,j)=>`<button class="op ${(o.opt?c[i+'.'+p+'.'+j]:c[i+'.'+p]===j)?'on':''}" data-m="${i}" data-p="${p}" data-o="${j}"${o.opt?' data-x="1"':''}>${t}</button>`).join('')).join('')+`</div><button class="lib ${lib?'on':''}" data-l="${i}">${lib?'Comida libre ✓':'Marcar como comida libre'}</button></div>`;
   }
   h+='</div>';
  });
@@ -130,7 +130,7 @@ document.addEventListener('click',e=>{
  if(D.day){cur=new Date(D.day+'T12:00:00');return draw()}
  if(D.t!==undefined){op[D.t]=op[D.t]===false;return draw()}
  if(D.nt){op.n=!op.n;return draw()}
- if(D.o!==undefined){const k=iso(cur),c=S.chk[k]=S.chk[k]||{},key=D.m+'.'+D.p;if(c[key]===+D.o)delete c[key];else c[key]=+D.o;save();return draw()}
+ if(D.o!==undefined){const k=iso(cur),c=S.chk[k]=S.chk[k]||{},key=D.m+'.'+D.p+(D.x?'.'+D.o:'');if(D.x?c[key]:c[key]===+D.o)delete c[key];else c[key]=D.x?1:+D.o;save();return draw()}
  if(D.l!==undefined){const k=iso(cur),c=S.chk[k]=S.chk[k]||{},key=D.l+'.L';if(c[key])delete c[key];else c[key]=1;save();return draw()}
  if(D.done!==undefined){const w=iso(mon(cur)),t=S.tr[w]=S.tr[w]||{};t[D.done]=!t[D.done];save();return draw()}
  if(D.del!==undefined){S.med.splice(+D.del,1);save();return draw()}
